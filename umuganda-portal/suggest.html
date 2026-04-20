@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggestions — Umuganda Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="suggest">
+  <div id="app-nav"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <div class="ph-icon" style="background:var(--earth-light);">💡</div>
+        <div>
+          <h1>Environment Suggestions</h1>
+          <p>Submit ideas to improve your cell or sector's environment — seen directly by sector officials</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-gap-sm">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Suggestion Form -->
+        <div class="col-lg-5">
+          <div class="card">
+            <div class="card-header">💡 Submit a suggestion</div>
+            <div class="card-body">
+
+              <div id="sug-ok" style="display:none;" class="alert-ok mb-4">
+                ✓ Suggestion submitted! Reference: <strong id="sug-ref"></strong>. Thank you!
+              </div>
+
+              <form id="form-suggest" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Your name</label>
+                  <input type="text" class="form-control" id="sug-name" placeholder="Full name (or leave blank for anonymous)">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Phone / email (optional)</label>
+                  <input type="text" class="form-control" id="sug-contact" placeholder="For follow-up only — not published">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">District <span class="req">*</span></label>
+                  <select class="form-select" id="sug-district" required>
+                    <option value="">-- Select district --</option>
+                    <option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option>
+                  </select>
+                  <div class="invalid-feedback">Select your district.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Sector <span class="req">*</span></label>
+                  <select class="form-select" id="sug-sector" required>
+                    <option value="">-- Select sector --</option>
+                  </select>
+                  <div class="invalid-feedback">Select your sector.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Category <span class="req">*</span></label>
+                  <select class="form-select" id="sug-cat" required>
+                    <option value="">-- Select --</option>
+                    <option>Tree planting</option>
+                    <option>Drainage</option>
+                    <option>Waste collection</option>
+                    <option>Sanitation</option>
+                    <option>Road / path maintenance</option>
+                    <option>Water source protection</option>
+                    <option>Pollution complaint</option>
+                    <option>Other environment issue</option>
+                  </select>
+                  <div class="invalid-feedback">Select a category.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Priority level <span class="req">*</span></label>
+                  <select class="form-select" id="sug-priority" required>
+                    <option value="">-- Select priority --</option>
+                    <option value="high">🔴 High — urgent environmental risk</option>
+                    <option value="medium">🟡 Medium — should be addressed soon</option>
+                    <option value="low">🟢 Low — long-term improvement idea</option>
+                  </select>
+                  <div class="invalid-feedback">Select priority level.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Your suggestion / complaint <span class="req">*</span></label>
+                  <textarea class="form-control" id="sug-text" required minlength="30" rows="4"
+                    placeholder="Describe the issue or improvement idea clearly. Include the specific location if possible (e.g. near Kimironko market, along KK 15 Ave)..."></textarea>
+                  <div class="invalid-feedback">Please write your suggestion (min. 30 characters).</div>
+                  <div id="char-count" style="font-size:11px;color:var(--text-hint);text-align:right;margin-top:4px;">0 / 30 minimum</div>
+                </div>
+                <div class="mb-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="sug-public">
+                    <label class="form-check-label" for="sug-public" style="font-size:13px;">
+                      Allow my suggestion to appear publicly on this page (name will show as "Anonymous" if not provided)
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-earth w-100">Submit suggestion</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Public suggestions list -->
+        <div class="col-lg-7">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+              <h5 style="font-weight:600;margin:0;font-size:15px;">Community suggestions</h5>
+              <p style="font-size:13px;color:var(--text-muted);margin:3px 0 0;">Public suggestions submitted by citizens</p>
+            </div>
+            <div class="d-flex gap-2">
+              <select class="form-select form-select-sm" style="width:auto;" id="filter-cat">
+                <option value="">All categories</option>
+                <option>Tree planting</option>
+                <option>Drainage</option>
+                <option>Waste collection</option>
+                <option>Sanitation</option>
+                <option>Other environment issue</option>
+              </select>
+              <select class="form-select form-select-sm" style="width:auto;" id="filter-status">
+                <option value="">All statuses</option>
+                <option>Under review</option>
+                <option>Forwarded</option>
+                <option>Implemented</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="suggestions-list"></div>
+
+          <!-- Suggestion stats -->
+          <div class="card mt-4">
+            <div class="card-body">
+              <div style="font-weight:600;font-size:14px;margin-bottom:14px;">📈 Suggestion tracker</div>
+              <div class="row g-3 text-center">
+                <div class="col-4">
+                  <div style="background:var(--sand);border-radius:10px;padding:14px;">
+                    <div style="font-size:1.5rem;font-weight:700;color:var(--earth);">47</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Total submitted</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div style="background:var(--green-light);border-radius:10px;padding:14px;">
+                    <div style="font-size:1.5rem;font-weight:700;color:var(--green-mid);">18</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Implemented</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div style="background:var(--earth-light);border-radius:10px;padding:14px;">
+                    <div style="font-size:1.5rem;font-weight:700;color:var(--earth);">63%</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Resolution rate</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const STATUS_STYLE = {
+      'Under review': 'bs-pending',
+      'Forwarded':    'bs-progress',
+      'Implemented':  'bs-done',
+      'New':          'bs-new'
+    };
+
+    const PRIORITY_ICON = { high:'🔴', medium:'🟡', low:'🟢' };
+
+    let allSuggestions = [...SUGGESTIONS];
+
+    function renderSuggestions(data) {
+      const el = document.getElementById('suggestions-list');
+      el.innerHTML = '';
+      if (!data.length) {
+        el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:14px;">No suggestions match your filter.</div>';
+        return;
+      }
+      data.forEach(s => {
+        el.innerHTML += `
+          <div class="card mb-3">
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <span style="font-size:11px;font-weight:600;background:var(--sand);color:var(--text-muted);padding:3px 9px;border-radius:99px;">${s.category}</span>
+                  <span class="badge-status ${STATUS_STYLE[s.status]||'bs-new'}" style="margin-left:6px;">${s.status}</span>
+                </div>
+                <div style="font-size:11px;color:var(--text-hint);">${s.date}</div>
+              </div>
+              <p style="font-size:14px;color:var(--text);margin-bottom:10px;line-height:1.7;">"${s.text}"</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div style="font-size:12px;color:var(--text-muted);">
+                  <strong>${s.name}</strong> · ${s.sector}
+                </div>
+                <button onclick="voteUp('${s.id}')" style="background:none;border:1px solid var(--border);border-radius:99px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--text-muted);" id="vote-${s.id}">
+                  👍 ${s.votes} support
+                </button>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    function voteUp(id) {
+      const s = allSuggestions.find(x => x.id === id);
+      if (s) { s.votes++; renderSuggestions(getFiltered()); showToast('Support recorded!'); }
+    }
+
+    function getFiltered() {
+      const cat = document.getElementById('filter-cat').value;
+      const st  = document.getElementById('filter-status').value;
+      return allSuggestions.filter(s =>
+        (!cat || s.category === cat) && (!st || s.status === st)
+      );
+    }
+
+    document.getElementById('filter-cat').addEventListener('change', () => renderSuggestions(getFiltered()));
+    document.getElementById('filter-status').addEventListener('change', () => renderSuggestions(getFiltered()));
+
+    // Char counter
+    document.getElementById('sug-text').addEventListener('input', function() {
+      const n = this.value.length;
+      document.getElementById('char-count').textContent = n + ' / 30 minimum';
+      document.getElementById('char-count').style.color = n >= 30 ? 'var(--green-soft)' : 'var(--text-hint)';
+    });
+
+    wireDistrictSector('sug-district','sug-sector');
+
+    document.getElementById('form-suggest').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.classList.add('was-validated');
+      if (this.checkValidity()) {
+        const ref = 'SG-' + String(allSuggestions.length + 1).padStart(3,'0');
+        const newSug = {
+          id: ref,
+          date: new Date().toISOString().split('T')[0],
+          name: document.getElementById('sug-name').value || 'Anonymous',
+          sector: document.getElementById('sug-sector').value,
+          category: document.getElementById('sug-cat').value,
+          text: document.getElementById('sug-text').value,
+          status: 'Under review',
+          votes: 0
+        };
+        if (document.getElementById('sug-public').checked) {
+          allSuggestions.unshift(newSug);
+          renderSuggestions(getFiltered());
+        }
+        document.getElementById('sug-ref').textContent = ref;
+        document.getElementById('sug-ok').style.display = 'flex';
+        showToast('Suggestion submitted! Ref: ' + ref);
+        window.scrollTo({top:0,behavior:'smooth'});
+        this.reset(); this.classList.remove('was-validated');
+        document.getElementById('char-count').textContent = '0 / 30 minimum';
+      } else {
+        this.querySelector(':invalid').scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    });
+
+    renderSuggestions(allSuggestions);
+  </script>
+</body>
+</html>

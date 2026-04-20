@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Umuganda Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <div id="app-nav"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="ph-icon" style="background:var(--earth-light);">📊</div>
+          <div>
+            <h1>Analytics Dashboard</h1>
+            <p>Rwanda umuganda performance — 2025 annual overview</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <select class="form-select form-select-sm" style="width:auto;">
+            <option>All districts</option>
+            <option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option>
+            <option>Burera</option><option>Gakenke</option><option>Gicumbi</option><option>Musanze</option><option>Rulindo</option>
+            <option>Gisagara</option><option>Huye</option><option>Kamonyi</option><option>Muhanga</option><option>Nyamagabe</option><option>Nyanza</option><option>Nyaruguru</option><option>Ruhango</option>
+            <option>Karongi</option><option>Ngororero</option><option>Nyamasheke</option><option>Rubavu</option><option>Rusizi</option><option>Rutsiro</option>
+            <option>Bugesera</option><option>Gatsibo</option><option>Kayonza</option><option>Kirehe</option><option>Ngoma</option><option>Nyagatare</option><option>Rwamagana</option>
+          </select>
+          <select class="form-select form-select-sm" style="width:auto;">
+            <option>2025</option><option>2024</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-gap-sm">
+    <div class="container">
+
+      <!-- KPI row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3 fu">
+          <div class="stat-card">
+            <div class="stat-icon si-green">🌿</div>
+            <div><div class="stat-val">252</div><div class="stat-lbl">Sessions held</div><div class="stat-sub up">↑ 12 vs 2024</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fu1">
+          <div class="stat-card">
+            <div class="stat-icon si-earth">👥</div>
+            <div><div class="stat-val">23,840</div><div class="stat-lbl">Participants</div><div class="stat-sub up">↑ 6% vs 2024</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fu2">
+          <div class="stat-card">
+            <div class="stat-icon si-blue">♻️</div>
+            <div><div class="stat-val">51.4 t</div><div class="stat-lbl">Waste collected</div><div class="stat-sub up">↑ 8% vs 2024</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 fu3">
+          <div class="stat-card">
+            <div class="stat-icon si-red">🌳</div>
+            <div><div class="stat-val">1,765</div><div class="stat-lbl">Trees planted</div><div class="stat-sub up">↑ 15% vs 2024</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-green">📝</div>
+            <div><div class="stat-val">207</div><div class="stat-lbl">Digital reports</div><div class="stat-sub up">79% digitisation rate</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-earth">💡</div>
+            <div><div class="stat-val">47</div><div class="stat-lbl">Suggestions</div><div class="stat-sub up">18 implemented</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-blue">🏆</div>
+            <div><div class="stat-val">91%</div><div class="stat-lbl">Participation rate</div><div class="stat-sub up">Above 85% target</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-red">🚰</div>
+            <div><div class="stat-val">34</div><div class="stat-lbl">Water sources protected</div><div class="stat-sub up">↑ 8 this year</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-8">
+          <div class="card h-100">
+            <div class="card-header">📈 Monthly participation & waste — 2025</div>
+            <div class="card-body">
+              <div style="position:relative;height:270px;"><canvas id="chart-main"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-header">🌿 Activities distribution</div>
+            <div class="card-body">
+              <div style="position:relative;height:270px;"><canvas id="chart-pie"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-header">🌳 Trees planted by month</div>
+            <div class="card-body">
+              <div style="position:relative;height:230px;"><canvas id="chart-trees"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-header">📊 Participation by district — Dec 2025</div>
+            <div class="card-body">
+              <div style="position:relative;height:230px;"><canvas id="chart-district"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="row g-4">
+
+        <!-- Sector leaderboard -->
+        <div class="col-md-5">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>🏆 Sector leaderboard — Dec 2025</span>
+            </div>
+            <div class="card-body" id="leaderboard-full"></div>
+          </div>
+        </div>
+
+        <!-- Recent sessions -->
+        <div class="col-md-7">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>📋 Recent sessions</span>
+              <a href="records.html" style="font-size:12px;color:var(--green-soft);text-decoration:none;">All records →</a>
+            </div>
+            <div class="card-body p-0">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Sector</th><th>Date</th><th>Participants</th><th>Waste</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td style="font-weight:500;">Kimironko</td><td>28 Dec</td><td style="color:var(--green-mid);font-weight:600;">48</td><td>320 kg</td><td><span class="badge-status bs-done">Approved</span></td></tr>
+                  <tr><td style="font-weight:500;">Gatenga</td><td>28 Dec</td><td style="color:var(--green-mid);font-weight:600;">35</td><td>280 kg</td><td><span class="badge-status bs-done">Approved</span></td></tr>
+                  <tr><td style="font-weight:500;">Nyamirambo</td><td>28 Dec</td><td style="color:var(--green-mid);font-weight:600;">62</td><td>510 kg</td><td><span class="badge-status bs-pending">Pending</span></td></tr>
+                  <tr><td style="font-weight:500;">Remera</td><td>30 Nov</td><td style="color:var(--green-mid);font-weight:600;">41</td><td>190 kg</td><td><span class="badge-status bs-done">Approved</span></td></tr>
+                  <tr><td style="font-weight:500;">Niboye</td><td>30 Nov</td><td style="color:var(--green-mid);font-weight:600;">29</td><td>145 kg</td><td><span class="badge-status bs-done">Approved</span></td></tr>
+                  <tr><td style="font-weight:500;">Gitega</td><td>30 Nov</td><td style="color:var(--green-mid);font-weight:600;">55</td><td>430 kg</td><td><span class="badge-status bs-done">Approved</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- All Districts Updates Section -->
+  <section class="section-gap-sm">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>📍 Saturday Umuganda Updates — All Districts</span>
+              <a href="updates.html" style="font-size:12px;color:var(--green-soft);text-decoration:none;">View all updates →</a>
+            </div>
+            <div class="card-body">
+              <div id="districts-updates" class="row g-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    Chart.defaults.font.family = "'Sora', sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = '#5A7060';
+
+    const G = '#2D6A4F', G2 = '#40916C', E = '#C17A3A', B = '#1976D2';
+
+    // Main combo chart
+    new Chart(document.getElementById('chart-main'), {
+      data: {
+        labels: MONTHLY_STATS.labels,
+        datasets: [
+          { type:'bar', label:'Participants', data: MONTHLY_STATS.participants, backgroundColor: G+'99', borderRadius:5, yAxisID:'y' },
+          { type:'line', label:'Waste (kg)', data: MONTHLY_STATS.waste_kg, borderColor: E, backgroundColor:'transparent', borderWidth:2.5, pointRadius:4, tension:0.4, yAxisID:'y2' }
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, padding:16 } } },
+        scales:{
+          y:{ beginAtZero:true, grid:{ color:'#EEF5EE' }, title:{ display:true, text:'Participants' } },
+          y2:{ position:'right', beginAtZero:true, grid:{ drawOnChartArea:false }, title:{ display:true, text:'Waste (kg)' } }
+        }
+      }
+    });
+
+    // Pie
+    new Chart(document.getElementById('chart-pie'), {
+      type:'doughnut',
+      data:{
+        labels:['Road cleaning','Tree planting','Drainage','Waste collection','School/public area','Other'],
+        datasets:[{ data:[28,18,22,15,12,5], backgroundColor:[G,E,G2,'#7B8B3E','#A0522D','#888780'], borderWidth:2, borderColor:'#fff' }]
+      },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'58%', plugins:{ legend:{ position:'bottom', labels:{ boxWidth:11, padding:10, font:{size:11} } } } }
+    });
+
+    // Trees bar
+    new Chart(document.getElementById('chart-trees'), {
+      type:'bar',
+      data:{ labels: MONTHLY_STATS.labels, datasets:[{ label:'Trees', data: MONTHLY_STATS.trees, backgroundColor: E+'CC', borderRadius:6, borderSkipped:false }] },
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true, grid:{color:'#EEF5EE'}} } }
+    });
+
+    // District bar
+    new Chart(document.getElementById('chart-district'), {
+      type:'bar',
+      data:{
+        labels:['Gasabo','Kicukiro','Nyarugenge','Huye','Musanze','Rusizi','Kayonza','Karongi'],
+        datasets:[{ label:'Participants', data:[1020,820,470,650,580,720,690,610], backgroundColor:[G+'CC',E+'CC',B+'CC','#4CAF50CC','#8BC34ACC','#CDDC39CC','#FF9800CC','#9C27B0CC'], borderRadius:8, borderSkipped:false }]
+      },
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true, grid:{color:'#EEF5EE'}} } }
+    });
+
+    // Leaderboard
+    const lb = document.getElementById('leaderboard-full');
+    const medals = ['🥇','🥈','🥉'];
+    const sorted = [...REPORTS].filter(r=>r.date.startsWith('2025-12')).sort((a,b)=>b.participants-a.participants);
+    sorted.forEach((r,i) => {
+      lb.innerHTML += `
+        <div class="lb-row">
+          <div class="lb-rank ${i===0?'r1':i===1?'r2':i===2?'r3':'rn'}">${medals[i]||i+1}</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13px;">${r.sector}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${r.district}</div>
+          </div>
+          <div style="text-align:right;font-size:13px;">
+            <div style="font-weight:600;color:var(--green-mid);">${r.participants} people</div>
+            <div style="font-size:11px;color:var(--text-hint);">${r.waste} kg · ${r.trees>0?r.trees+' trees':'–'}</div>
+          </div>
+        </div>`;
+    });
+
+    // Load and display districts updates
+    function loadDistrictsUpdates() {
+      const events = JSON.parse(localStorage.getItem('umuganda_events') || '[]');
+      const updatesContainer = document.getElementById('districts-updates');
+      
+      if (events.length === 0) {
+        updatesContainer.innerHTML = `
+          <div class="col-12">
+            <div class="text-center py-4" style="color: var(--text-muted);">
+              <div style="font-size: 48px; margin-bottom: 12px;">📭</div>
+              <h4 style="color: #666; margin-bottom: 8px;">No updates published yet</h4>
+              <p>No Saturday umuganda locations have been published. Check back soon!</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by most recent and take top 6
+      const recentEvents = events
+        .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate))
+        .slice(0, 6);
+
+      updatesContainer.innerHTML = recentEvents.map(event => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100" style="border-left: 4px solid var(--green-mid);">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between mb-2">
+                <h6 class="card-title mb-1" style="color: var(--green-deep); font-weight: 600;">
+                  📍 ${event.location}
+                </h6>
+                <span class="badge" style="background: var(--green-light); color: var(--green-deep); font-size: 10px;">
+                  ${event.status.toUpperCase()}
+                </span>
+              </div>
+              
+              <div class="mb-2">
+                <small class="text-muted">
+                  <strong>🕐 ${event.time}</strong> | 
+                  <span style="color: var(--earth);">${event.district} — ${event.sector}${event.cell ? ' / ' + event.cell : ''}</span>
+                </small>
+              </div>
+              
+              <p class="card-text" style="font-size: 13px; line-height: 1.4; margin-bottom: 8px;">
+                <strong>Activities:</strong> ${event.description.length > 80 ? event.description.substring(0, 80) + '...' : event.description}
+              </p>
+              
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                  By ${event.publishedBy}
+                </small>
+                <small class="text-muted">
+                  ${event.publishedDate}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Load districts updates on page load
+    loadDistrictsUpdates();
+
+    // Refresh updates every 30 seconds
+    setInterval(loadDistrictsUpdates, 30000);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard — Umuganda Digital Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-container { padding: 24px; background: #f5f5f5; min-height: 100vh; }
+    .dashboard-card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .dashboard-header h1 { font-size: 28px; font-weight: 700; color: #1B5E20; margin: 0; }
+    .user-info { background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%); color: white; padding: 16px 20px; border-radius: 8px; }
+    .user-info-name { font-weight: 600; font-size: 14px; }
+    .user-info-role { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+    .logout-btn { background: #C0392B; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .logout-btn:hover { background: #A03329; }
+    .form-section h3 { font-size: 18px; font-weight: 600; color: #1B5E20; margin-bottom: 20px; margin-top: 0; }
+    .form-group label { font-weight: 600; font-size: 13px; color: #333; margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select { border: 1px solid #ddd; padding: 10px; border-radius: 6px; font-size: 14px; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: #2E7D32; box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1); outline: none; }
+    .btn-publish { background: #2E7D32; color: white; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-publish:hover { background: #1B5E20; }
+    .event-list h3 { font-size: 18px; font-weight: 600; color: #1B5E20; margin-bottom: 16px; }
+    .event-card { background: #F9FBF7; border: 1px solid #E8F5E9; padding: 16px; border-radius: 8px; margin-bottom: 12px; }
+    .event-card strong { color: #1B5E20; }
+    .event-status { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .status-active { background: #C8E6C9; color: #1B5E20; }
+    .status-draft { background: #FFF3CD; color: #856404; }
+    .btn-delete { background: #C0392B; color: white; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-delete:hover { background: #A03329; }
+    .empty-state { text-align: center; padding: 40px 20px; color: #999; }
+    .empty-state p { margin: 0; }
+    .instructions { background: #E3F2FD; border-left: 4px solid #2196F3; padding: 16px; border-radius: 6px; margin-bottom: 24px; }
+    .instructions strong { color: #1565C0; }
+  </style>
+</head>
+<body data-page="dashboard">
+  <div id="app-nav"></div>
+
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1>📊 Executive Dashboard</h1>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <div class="user-info">
+          <div class="user-info-name" id="displayName">User</div>
+          <div class="user-info-role" id="displayRole">Role</div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Publish Event Section -->
+    <div class="dashboard-card">
+      <div class="form-section">
+        <h3>📍 Publish Saturday Event Location</h3>
+        
+        <div class="instructions">
+          <strong>ℹ️ Instructions:</strong> Fill in the details below to publish where Saturday's umuganda will take place. This will be visible to all citizens on the Updates page.
+        </div>
+
+        <form id="eventForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="eventLocation">Event Location/Venue *</label>
+                <input type="text" id="eventLocation" placeholder="e.g., Kimironko Market Square" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="eventTime">Time (Start) *</label>
+                <input type="time" id="eventTime" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDescription">Description/Activities *</label>
+            <textarea id="eventDescription" rows="4" placeholder="Describe the umuganda activities planned for Saturday..." required></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="eventDistrict">District *</label>
+                <select id="eventDistrict" required>
+                  <option value="">-- Select District --</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="eventSector">Sector/Commune *</label>
+                <select id="eventSector" required>
+                  <option value="">-- Select Sector --</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="eventCell">Cell</label>
+                <select id="eventCell">
+                  <option value="">-- Select Cell (Optional) --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-publish">✓ Publish Event</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Published Events Section -->
+    <div class="dashboard-card">
+      <div class="event-list">
+        <h3>📢 Your Published Events</h3>
+        <div id="eventsList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // ── Check auth on page load ───────────────────────────────
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('umuganda_user'));
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Display user info
+      document.getElementById('displayName').textContent = user.name;
+      const roleText = {
+        'super_admin': 'Super Admin — All Rwanda',
+        'sector_exec': 'Sector Executive - ' + user.sector,
+        'cell_exec': 'Cell Executive - ' + user.sector + ' / ' + user.cell
+      };
+      document.getElementById('displayRole').textContent = roleText[user.role] || user.role;
+
+      // Initialize district dropdown
+      initializeDistrictDropdown(user);
+      
+      // Wire dropdowns
+      wireDistrictsToSectors();
+      wireSectorsToCells();
+
+      // Load published events
+      loadEvents();
+    });
+
+    // ── Initialize district dropdown with all Rwanda districts ──
+    function initializeDistrictDropdown(user) {
+      const districtSelect = document.getElementById('eventDistrict');
+      const districtNames = Object.keys(DISTRICTS).sort();
+      
+      districtNames.forEach(district => {
+        const option = document.createElement('option');
+        option.value = district;
+        option.textContent = district;
+        districtSelect.appendChild(option);
+      });
+
+      // For sector/cell executives, pre-select their district
+      if (user.role === 'sector_exec' || user.role === 'cell_exec') {
+        // Find district containing this sector
+        for (let dist in DISTRICTS) {
+          if (DISTRICTS[dist].includes(user.sector)) {
+            districtSelect.value = dist;
+            updateSectorDropdown(dist);
+            document.getElementById('eventDistrict').disabled = true;
+            document.getElementById('eventSector').value = user.sector;
+            document.getElementById('eventSector').disabled = true;
+            if (user.cell) {
+              document.getElementById('eventCell').value = user.cell;
+              document.getElementById('eventCell').disabled = true;
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    // ── Wire district dropdown to sector dropdown ───────────────
+    function wireDistrictsToSectors() {
+      const districtSelect = document.getElementById('eventDistrict');
+      districtSelect.addEventListener('change', function() {
+        updateSectorDropdown(this.value);
+      });
+    }
+
+    function updateSectorDropdown(district) {
+      const sectorSelect = document.getElementById('eventSector');
+      const cellSelect = document.getElementById('eventCell');
+      sectorSelect.innerHTML = '<option value="">-- Select Sector --</option>';
+      cellSelect.innerHTML = '<option value="">-- Select Cell (Optional) --</option>';
+
+      if (!district) return;
+
+      const sectors = DISTRICTS[district] || [];
+      sectors.forEach(sector => {
+        const option = document.createElement('option');
+        option.value = sector;
+        option.textContent = sector;
+        sectorSelect.appendChild(option);
+      });
+    }
+
+    // ── Wire sector dropdown to cell dropdown ──────────────────
+    function wireSectorsToCells() {
+      const sectorSelect = document.getElementById('eventSector');
+      sectorSelect.addEventListener('change', function() {
+        updateCellDropdown(this.value);
+      });
+    }
+
+    function updateCellDropdown(sector) {
+      const cellSelect = document.getElementById('eventCell');
+      cellSelect.innerHTML = '<option value="">-- Select Cell (Optional) --</option>';
+
+      if (!sector) return;
+
+      const cells = CELLS[sector] || CELLS.default || [];
+      cells.forEach(cell => {
+        const option = document.createElement('option');
+        option.value = cell;
+        option.textContent = cell;
+        cellSelect.appendChild(option);
+      });
+    }
+
+    // ── Publish event ───────────────────────────────────────
+    document.getElementById('eventForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('umuganda_user'));
+      
+      const eventData = {
+        id: 'EVENT-' + Date.now(),
+        location: document.getElementById('eventLocation').value,
+        time: document.getElementById('eventTime').value,
+        description: document.getElementById('eventDescription').value,
+        district: document.getElementById('eventDistrict').value,
+        sector: document.getElementById('eventSector').value,
+        cell: document.getElementById('eventCell').value || null,
+        publishedBy: user.name,
+        publishedRole: user.role,
+        publishedDate: new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        status: 'active'
+      };
+
+      let events = JSON.parse(localStorage.getItem('umuganda_events') || '[]');
+      events.push(eventData);
+      localStorage.setItem('umuganda_events', JSON.stringify(events));
+
+      showToast('✓ Event published! Visible on Updates page.', true);
+      document.getElementById('eventForm').reset();
+      loadEvents();
+    });
+
+    // ── Load and display events ──────────────────────────────
+    function loadEvents() {
+      const user = JSON.parse(localStorage.getItem('umuganda_user'));
+      let events = JSON.parse(localStorage.getItem('umuganda_events') || '[]');
+      
+      // Filter events based on user role
+      if (user.role === 'sector_exec') {
+        events = events.filter(e => e.sector === user.sector);
+      } else if (user.role === 'cell_exec') {
+        events = events.filter(e => e.sector === user.sector && (e.cell === user.cell || !e.cell));
+      }
+
+      const eventsList = document.getElementById('eventsList');
+      if (events.length === 0) {
+        eventsList.innerHTML = '<div class="empty-state"><p>No events published yet. Create one above to get started!</p></div>';
+        return;
+      }
+
+      eventsList.innerHTML = events.map(e => `
+        <div class="event-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+            <div>
+              <strong>📍 ${e.location}</strong>
+              <div style="font-size: 13px; color: #666; margin-top: 4px;">
+                <span>🕐 ${e.time}</span> | 
+                <span>${e.district} — ${e.sector}${e.cell ? ' / ' + e.cell : ''}</span>
+              </div>
+            </div>
+            <span class="event-status status-active">${e.status.toUpperCase()}</span>
+          </div>
+          <p style="font-size: 14px; color: #333; margin: 10px 0;">${e.description}</p>
+          <div style="font-size: 12px; color: #999; display: flex; justify-content: space-between;">
+            <span>Published by ${e.publishedBy} on ${e.publishedDate}</span>
+            <button class="btn-delete" onclick="deleteEvent('${e.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Delete event ─────────────────────────────────────────
+    function deleteEvent(eventId) {
+      if (!confirm('Are you sure you want to delete this event?')) return;
+      let events = JSON.parse(localStorage.getItem('umuganda_events') || '[]');
+      events = events.filter(e => e.id !== eventId);
+      localStorage.setItem('umuganda_events', JSON.stringify(events));
+      showToast('Event deleted', true);
+      loadEvents();
+    }
+
+    // ── Logout ───────────────────────────────────────────────
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('umuganda_user');
+        localStorage.removeItem('umuganda_token');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

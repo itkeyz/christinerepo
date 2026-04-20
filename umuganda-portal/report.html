@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Report — Umuganda Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="report">
+  <div id="app-nav"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <div class="ph-icon" style="background:var(--green-pale);">📝</div>
+        <div>
+          <h1>Submit Activity Report</h1>
+          <p>Cell leaders — log your umuganda session details and environmental outcomes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-gap-sm">
+    <div class="container">
+
+      <div class="stepper">
+        <div class="step active"><span class="step-n">1</span>Session info</div>
+        <div class="step"><span class="step-n">2</span>Activities</div>
+        <div class="step"><span class="step-n">3</span>Outcomes</div>
+        <div class="step"><span class="step-n">4</span>Confirm</div>
+      </div>
+
+      <div id="success-banner" style="display:none;" class="alert-ok mb-4">
+        ✓ Report submitted! Reference: <strong id="ref-num"></strong> — your sector supervisor will review within 48 hours. <a href="records.html" style="color:var(--green-mid);">View all records →</a>
+      </div>
+
+      <form id="form-report" novalidate>
+        <div class="row g-4">
+          <div class="col-lg-8">
+
+            <!-- Section 1: Session Info -->
+            <div class="form-card">
+              <div class="form-section">Session information</div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Cell leader / reporter name <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="leader" required minlength="3" placeholder="Full name">
+                  <div class="invalid-feedback">Please enter your full name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone number <span class="req">*</span></label>
+                  <input type="tel" class="form-control" id="phone" required pattern="(\+250|0)7[2389]\d{7}" placeholder="+250 7XX XXX XXX">
+                  <div class="invalid-feedback">Enter a valid Rwandan phone number.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Session date <span class="req">*</span></label>
+                  <input type="date" class="form-control" id="sess-date" required>
+                  <div class="invalid-feedback">Date is required.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Start time <span class="req">*</span></label>
+                  <input type="time" class="form-control" id="start-time" required>
+                  <div class="invalid-feedback">Start time is required.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">End time</label>
+                  <input type="time" class="form-control" id="end-time">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">District <span class="req">*</span></label>
+                  <select class="form-select" id="district" required>
+                    <option value="">-- Select district --</option>
+                    <option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option>
+                  </select>
+                  <div class="invalid-feedback">Select a district.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Sector <span class="req">*</span></label>
+                  <select class="form-select" id="sector" required>
+                    <option value="">-- Select sector --</option>
+                  </select>
+                  <div class="invalid-feedback">Select a sector.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Cell name <span class="req">*</span></label>
+                  <input type="text" class="form-control" id="cell" required placeholder="e.g. Kimironko">
+                  <div class="invalid-feedback">Cell name is required.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Meeting location / venue</label>
+                  <input type="text" class="form-control" id="venue" placeholder="e.g. Near sector office, Kimironko main road junction">
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Participation -->
+            <div class="form-card">
+              <div class="form-section">Participation</div>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label">Total participants <span class="req">*</span></label>
+                  <input type="number" class="form-control" id="total-p" required min="1" max="2000" placeholder="e.g. 45">
+                  <div class="invalid-feedback">Enter number of participants.</div>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Male participants</label>
+                  <input type="number" class="form-control" id="male-p" min="0" placeholder="0">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Female participants</label>
+                  <input type="number" class="form-control" id="female-p" min="0" placeholder="0">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Youth (18–35)</label>
+                  <input type="number" class="form-control" id="youth-p" min="0" placeholder="0">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Sector official present? <span class="req">*</span></label>
+                  <select class="form-select" id="official" required>
+                    <option value="">-- Select --</option>
+                    <option value="yes">Yes — sector environment officer</option>
+                    <option value="yes-other">Yes — other sector official</option>
+                    <option value="no">No official present</option>
+                  </select>
+                  <div class="invalid-feedback">Please indicate official presence.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Absentee rate estimate</label>
+                  <select class="form-select" id="absent-rate">
+                    <option value="">-- Estimate --</option>
+                    <option>Below 10% (excellent)</option>
+                    <option>10–20% (good)</option>
+                    <option>20–35% (average)</option>
+                    <option>Above 35% (needs follow-up)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Activities -->
+            <div class="form-card">
+              <div class="form-section">Activities conducted <span class="req">*</span></div>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Select all activities completed during this session</p>
+              <div class="row g-2" id="activities-grid"></div>
+              <div id="act-error" style="display:none;color:#C0392B;font-size:12px;margin-top:8px;">Please select at least one activity.</div>
+              <div class="mt-3">
+                <label class="form-label">Other activities (not listed above)</label>
+                <input type="text" class="form-control" id="other-act" placeholder="Describe any additional activities...">
+              </div>
+            </div>
+
+            <!-- Section 4: Environmental Outcomes -->
+            <div class="form-card">
+              <div class="form-section">Environmental outcomes</div>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label">Waste collected (kg) <span class="req">*</span></label>
+                  <input type="number" class="form-control" id="waste-kg" required min="0" step="1" placeholder="e.g. 320">
+                  <div class="invalid-feedback">Enter waste collected in kg.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Waste bags used</label>
+                  <input type="number" class="form-control" id="bags" min="0" placeholder="Number of bags">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Waste disposal method</label>
+                  <select class="form-select" id="disposal">
+                    <option value="">-- Select --</option>
+                    <option>Collected by city truck</option>
+                    <option>Taken to nearby collection point</option>
+                    <option>Sorted for recycling</option>
+                    <option>Composted (organic)</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Trees planted</label>
+                  <input type="number" class="form-control" id="trees" min="0" placeholder="0" value="0">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Tree species (if known)</label>
+                  <input type="text" class="form-control" id="tree-species" placeholder="e.g. Eucalyptus, Grevillea">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Drainage length cleared (m)</label>
+                  <input type="number" class="form-control" id="drainage" min="0" placeholder="0">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Road / path cleaned (km)</label>
+                  <input type="number" class="form-control" id="road-km" min="0" step="0.1" placeholder="0.0">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tools / equipment used</label>
+                  <select class="form-select" id="tools">
+                    <option value="">-- Main tool used --</option>
+                    <option>Hoes and spades</option>
+                    <option>Brooms and rakes</option>
+                    <option>Wheelbarrows</option>
+                    <option>Machetes / slashers</option>
+                    <option>Mixed tools</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Session summary / observations <span class="req">*</span></label>
+                  <textarea class="form-control" id="summary" required minlength="20" placeholder="Describe the main outcomes, challenges encountered, notable achievements, and any environmental observations..."></textarea>
+                  <div class="invalid-feedback">Please write a brief summary (min. 20 characters).</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Overall session quality</label>
+                  <select class="form-select" id="quality">
+                    <option value="">-- Rate the session --</option>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Below average</option>
+                    <option value="1">⭐ Poor</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Issues to escalate</label>
+                  <select class="form-select" id="escalate">
+                    <option value="">-- None / select if applicable --</option>
+                    <option>Equipment shortage</option>
+                    <option>Low turnout — needs follow-up</option>
+                    <option>Safety hazard identified</option>
+                    <option>Infrastructure needs repair</option>
+                    <option>Illegal dumping reported</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirmation -->
+            <div class="form-card">
+              <div class="form-section">Declaration</div>
+              <div class="row g-2">
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="confirm-accurate" required>
+                    <label class="form-check-label" for="confirm-accurate" style="font-size:13px;">
+                      I confirm the information above is accurate and reflects the actual umuganda session conducted. <span class="req">*</span>
+                    </label>
+                    <div class="invalid-feedback">Please confirm the accuracy of this report.</div>
+                  </div>
+                </div>
+                <div class="col-12 mt-1">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="confirm-submit">
+                    <label class="form-check-label" for="confirm-submit" style="font-size:13px;">
+                      I understand this report will be reviewed by the sector environment officer.
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 flex-wrap">
+              <button type="submit" class="btn btn-primary">✓ Submit Report</button>
+              <button type="reset" class="btn btn-outline-primary" onclick="resetForm()">Clear form</button>
+            </div>
+
+          </div>
+
+          <!-- Sidebar -->
+          <div class="col-lg-4">
+            <div class="card mb-3" style="border-left:4px solid var(--green-mid)!important;border-radius:0 var(--radius) var(--radius) 0!important;">
+              <div class="card-body">
+                <div style="font-weight:600;font-size:14px;color:var(--green-mid);margin-bottom:10px;">📋 What to include</div>
+                <ul style="font-size:13px;color:var(--text-muted);padding-left:16px;line-height:2.1;margin:0;">
+                  <li>Full name & phone number</li>
+                  <li>Exact session date & times</li>
+                  <li>District, sector & cell</li>
+                  <li>Total participant count</li>
+                  <li>All activities completed</li>
+                  <li>Waste weight in kg</li>
+                  <li>Number of trees planted</li>
+                  <li>Brief summary of outcomes</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-body">
+                <div style="font-weight:600;font-size:14px;margin-bottom:12px;">📅 This month's deadline</div>
+                <div style="background:var(--green-light);border-radius:10px;padding:14px;text-align:center;">
+                  <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--green-deep);">31 Dec</div>
+                  <div style="font-size:12px;color:var(--green-mid);margin-top:4px;">2025 · 5:00 PM deadline</div>
+                </div>
+                <div id="days-left" style="font-size:13px;color:var(--text-muted);margin-top:12px;text-align:center;"></div>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-body">
+                <div style="font-weight:600;font-size:14px;margin-bottom:12px;">📊 This month so far</div>
+                <div style="font-size:13px;">
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+                    <span style="color:var(--text-muted);">Reports submitted</span><span style="font-weight:600;color:var(--green-mid);">8 / 24</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+                    <span style="color:var(--text-muted);">Total participants</span><span style="font-weight:600;">2,310</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+                    <span style="color:var(--text-muted);">Waste collected</span><span style="font-weight:600;">5,600 kg</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;padding:6px 0;">
+                    <span style="color:var(--text-muted);">Trees planted</span><span style="font-weight:600;color:var(--earth);">210</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div style="font-weight:600;font-size:14px;margin-bottom:10px;">⚠️ Common errors to avoid</div>
+                <ul style="font-size:12px;color:var(--text-muted);padding-left:16px;line-height:2;margin:0;">
+                  <li>Entering participant count without confirmation</li>
+                  <li>Forgetting to select all activities completed</li>
+                  <li>Using tonnes instead of kilograms for waste</li>
+                  <li>Submitting before session is complete</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sess-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('start-time').value = '07:00';
+      document.getElementById('end-time').value   = '10:00';
+
+      // Days left
+      const deadline = new Date('2025-12-31');
+      const diff = Math.ceil((deadline - Date.now()) / 86400000);
+      const dl = document.getElementById('days-left');
+      if (diff > 0) dl.textContent = diff + ' days remaining to submit';
+      else dl.textContent = 'Deadline passed — contact your supervisor';
+
+      // Populate activities
+      const grid = document.getElementById('activities-grid');
+      ACTIVITIES.forEach((a, i) => {
+        grid.innerHTML += `
+          <div class="col-6 col-md-6">
+            <div class="form-check">
+              <input class="form-check-input act-check" type="checkbox" id="act-${i}" value="${a}">
+              <label class="form-check-label" for="act-${i}" style="font-size:13px;">${a}</label>
+            </div>
+          </div>`;
+      });
+
+      // District → Sector
+      wireDistrictSector('district','sector');
+    });
+
+    function resetForm() {
+      document.getElementById('form-report').classList.remove('was-validated');
+    }
+
+    document.getElementById('form-report').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.classList.add('was-validated');
+      const anyAct = document.querySelectorAll('.act-check:checked').length > 0;
+      document.getElementById('act-error').style.display = anyAct ? 'none' : 'block';
+      if (this.checkValidity() && anyAct) {
+        const ref = 'UR-2025-' + String(Math.floor(Math.random()*900+100)).padStart(3,'0');
+        document.getElementById('ref-num').textContent = ref;
+        document.getElementById('success-banner').style.display = 'flex';
+        showToast('Report submitted! Ref: ' + ref);
+        window.scrollTo({top:0,behavior:'smooth'});
+        this.reset(); this.classList.remove('was-validated');
+      } else {
+        const bad = this.querySelector(':invalid');
+        if (bad) bad.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    });
+  </script>
+</body>
+</html>

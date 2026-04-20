@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Records — Umuganda Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="records">
+  <div id="app-nav"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="ph-icon" style="background:#E3EEFF;">🗂️</div>
+          <div>
+            <h1>Session Records</h1>
+            <p>All submitted umuganda activity reports across Kigali</p>
+          </div>
+        </div>
+        <a href="report.html" class="btn btn-primary">+ Submit new report</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-gap-sm">
+    <div class="container">
+
+      <!-- Filters -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label">Search</label>
+              <input type="text" class="form-control" id="search" placeholder="Sector, leader name, or report ID…">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">District</label>
+              <select class="form-select" id="f-dist">
+                <option value="">All districts</option>
+                <option>Gasabo</option><option>Kicukiro</option><option>Nyarugenge</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Month</label>
+              <select class="form-select" id="f-month">
+                <option value="">All months</option>
+                <option value="2025-12">Dec 2025</option>
+                <option value="2025-11">Nov 2025</option>
+                <option value="2025-10">Oct 2025</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="f-status">
+                <option value="">All</option>
+                <option>Approved</option><option>Pending</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-outline-primary w-100" onclick="clearFilters()">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
+        Showing <strong id="count">8</strong> of <strong>8</strong> reports (sample dataset)
+      </div>
+
+      <!-- Table -->
+      <div class="card mb-4">
+        <div class="card-body p-0">
+          <div style="overflow-x:auto;">
+            <table class="tbl" id="records-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Date</th>
+                  <th>Sector</th>
+                  <th>District</th>
+                  <th>Cell leader</th>
+                  <th>Participants</th>
+                  <th>Waste (kg)</th>
+                  <th>Trees</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="records-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:13px;color:var(--text-muted);">Sample dataset · Full database would show all sectors</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline-primary btn-sm">← Prev</button>
+            <button class="btn btn-primary btn-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary cards below table -->
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-green">📝</div>
+            <div><div class="stat-val">8</div><div class="stat-lbl">Reports loaded</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-earth">👥</div>
+            <div><div class="stat-val" id="sum-part">—</div><div class="stat-lbl">Total participants</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-blue">♻️</div>
+            <div><div class="stat-val" id="sum-waste">—</div><div class="stat-lbl">Total waste (kg)</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon si-red">🌳</div>
+            <div><div class="stat-val" id="sum-trees">—</div><div class="stat-lbl">Trees planted</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:2000;align-items:center;justify-content:center;">
+    <div style="background:var(--white);border-radius:16px;max-width:580px;width:92%;max-height:88vh;overflow-y:auto;padding:28px;position:relative;">
+      <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted);">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const STATUS_CLS = { Approved:'bs-done', Pending:'bs-pending' };
+
+    function render(data) {
+      const tbody = document.getElementById('records-body');
+      document.getElementById('count').textContent = data.length;
+      tbody.innerHTML = '';
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--text-muted);">No records match your search.</td></tr>';
+        return;
+      }
+      data.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><span style="font-family:monospace;font-size:12px;background:var(--sand);padding:2px 8px;border-radius:6px;">${r.id}</span></td>
+          <td style="white-space:nowrap;">${r.date}</td>
+          <td style="font-weight:500;">${r.sector}</td>
+          <td>${r.district}</td>
+          <td>${r.leader}</td>
+          <td style="font-weight:600;color:var(--green-mid);">${r.participants}</td>
+          <td>${r.waste} kg</td>
+          <td>${r.trees > 0 ? '🌳 ' + r.trees : '—'}</td>
+          <td><span class="badge-status ${STATUS_CLS[r.status]||'bs-pending'}">${r.status}</span></td>
+          <td><button class="btn btn-outline-primary btn-sm" onclick='showDetail(${JSON.stringify(r)})' style="padding:4px 12px;font-size:12px;">View</button></td>`;
+        tbody.appendChild(tr);
+      });
+      // summaries
+      document.getElementById('sum-part').textContent  = data.reduce((s,r)=>s+r.participants,0).toLocaleString();
+      document.getElementById('sum-waste').textContent = data.reduce((s,r)=>s+r.waste,0).toLocaleString();
+      document.getElementById('sum-trees').textContent = data.reduce((s,r)=>s+r.trees,0);
+    }
+
+    function getFiltered() {
+      const q  = document.getElementById('search').value.toLowerCase();
+      const d  = document.getElementById('f-dist').value;
+      const m  = document.getElementById('f-month').value;
+      const st = document.getElementById('f-status').value;
+      return REPORTS.filter(r =>
+        (!q  || r.sector.toLowerCase().includes(q) || r.leader.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) &&
+        (!d  || r.district === d) &&
+        (!m  || r.date.startsWith(m)) &&
+        (!st || r.status === st)
+      );
+    }
+
+    function clearFilters() {
+      ['search','f-dist','f-month','f-status'].forEach(id => {
+        const el = document.getElementById(id);
+        el.tagName === 'INPUT' ? el.value = '' : el.value = '';
+      });
+      render(REPORTS);
+    }
+
+    ['search','f-dist','f-month','f-status'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => render(getFiltered()));
+      document.getElementById(id).addEventListener('change', () => render(getFiltered()));
+    });
+
+    function showDetail(r) {
+      document.getElementById('modal-content').innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="width:46px;height:46px;background:var(--green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🌿</div>
+          <div>
+            <div style="font-weight:600;font-size:17px;">${r.sector} — ${r.district}</div>
+            <div style="font-size:13px;color:var(--text-muted);">${r.id} · <span class="badge-status ${STATUS_CLS[r.status]||'bs-pending'}">${r.status}</span></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-bottom:18px;">
+          ${[['Date',r.date],['Cell leader',r.leader],['Participants',r.participants],['Waste collected',r.waste+' kg'],['Trees planted',r.trees||'None'],['District',r.district]].map(([k,v])=>`
+            <div style="background:var(--sand);border-radius:8px;padding:10px;">
+              <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">${k}</div>
+              <div style="font-weight:500;">${v}</div>
+            </div>`).join('')}
+        </div>
+        <div style="background:var(--green-light);border-radius:10px;padding:14px;margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:600;color:var(--green-mid);margin-bottom:6px;">Activities conducted</div>
+          <div style="font-size:13px;color:var(--text);">${r.activities.join(' · ')}</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="report.html" class="btn btn-primary btn-sm">+ New report</a>
+          <button class="btn btn-outline-primary btn-sm" onclick="closeModal()">Close</button>
+        </div>`;
+      document.getElementById('detail-modal').style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('detail-modal').style.display = 'none'; }
+    document.getElementById('detail-modal').addEventListener('click', function(e) { if(e.target===this) closeModal(); });
+
+    render(REPORTS);
+  </script>
+</body>
+</html>
